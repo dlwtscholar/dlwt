@@ -92,6 +92,36 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
  h1{font-size:38px} .cards,.pricecards{grid-template-columns:1fr} .steps{grid-template-columns:1fr 1fr}
  .price.featured{transform:none} .footer-grid{grid-template-columns:1fr} .grid2{grid-template-columns:1fr} .full{grid-column:auto}
 }
+
+/* === DLWT 2026 membership/payment/member-directory enhancements === */
+.benefits .benefit{min-height:150px}
+.benefit .check{flex:0 0 auto}
+.member-section{background:#fff}
+.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.member-card{background:#fff;border:1px solid #e3ecef;border-radius:18px;padding:22px;text-align:center;box-shadow:0 7px 24px rgba(15,65,85,.06)}
+.member-photo{width:108px;height:108px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:4px solid #e8f3f5;background:#eef5f7;display:flex;align-items:center;justify-content:center;color:#55717e;font-weight:700}
+.member-card h3{margin:8px 0 2px;color:var(--navy)}
+.member-card .member-role{color:var(--teal);font-weight:800;font-size:13px}
+.member-card .member-meta{font-size:13px;color:#667983;margin-top:8px}
+.member-note{margin-top:22px;padding:15px 18px;border-radius:12px;background:#f4f9fb;color:#526b78;text-align:center;font-size:13px}
+.member-tools{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 0 24px}.member-search,.member-filter{border:1px solid #d7e5e9;border-radius:12px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink);min-width:260px}.member-search{flex:1;max-width:560px}.member-filter{min-width:190px}.member-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover}.member-card .member-id{font-size:12px;color:#526b78;margin-top:8px;font-weight:700}.member-card .member-valid{font-size:12px;color:#71848d;margin-top:3px}.member-empty{grid-column:1/-1;text-align:center;padding:28px}.member-loading{grid-column:1/-1;text-align:center;padding:28px;color:#5d707b}
+.fast-pay{margin-top:32px;background:linear-gradient(135deg,#073b63,#0d6f91);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;box-shadow:0 12px 30px rgba(7,59,99,.16)}
+.fast-pay h3{margin:0 0 6px;font-size:25px}
+.fast-pay p{margin:5px 0;color:#e8f6fa}
+.fast-pay .pay-meta{font-size:13px;color:#d9eef2}
+.pay-btn{background:#fff;color:#073b63;border:0;border-radius:28px;padding:13px 24px;font-weight:800;cursor:pointer}
+.payment-box{margin:18px 0 22px;padding:20px;border:1px solid #dce9ed;border-radius:16px;background:#f7fbfc}
+.payment-box h3{margin:0 0 5px;color:var(--navy)}
+.payment-box p{margin:5px 0;color:#5d707b;font-size:14px}
+.payment-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(3,25,42,.72);align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:28px;text-align:center;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-card h3{color:var(--navy);margin:0 0 6px}
+.modal-card img{width:220px;height:220px;object-fit:contain;margin:12px auto;border:8px solid #fff;box-shadow:0 5px 20px rgba(0,0,0,.10)}
+.close-modal{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:28px;cursor:pointer;color:#55717e}
+.upi-id{font-weight:800;color:var(--navy);word-break:break-word}
+@media(max-width:850px){.member-grid{grid-template-columns:1fr}.fast-pay{grid-template-columns:1fr}.fast-pay .pay-btn{width:100%}}
 </style>
 </head>
 <body>
@@ -108,7 +138,7 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
     <div class="brand-text">DLWT Society of Scholars<span>A Professional Society for Education, Research & Innovation</span></div>
   </div>
   <div class="navlinks">
-    <a href="#about">About</a><a href="#membership">Membership</a><a href="#awards">Awards</a><a href="#opportunities">Opportunities</a><a href="#publications">Publications</a><a href="#verify">Verify</a><a href="#events">Events</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#membership">Membership</a><a href="#members">Members</a><a href="#awards">Awards</a><a href="#opportunities">Opportunities</a><a href="#publications">Publications</a><a href="#verify">Verify</a><a href="#events">Events</a><a href="#contact">Contact</a>
     <a class="btn btn-primary" href="#join">Apply Now</a>
   </div>
 </nav>
@@ -144,20 +174,43 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
 </section>
 
 <section id="benefits" class="light">
- <div class="container">
-  <div class="section-head"><div class="eyebrow">Membership Benefits</div><h2>Why Join DLWT?</h2><p>Benefits can be structured according to membership category and the society's final rules.</p></div>
-  <div class="benefits">
-   <div class="benefit"><span class="check">✓</span><div><strong>Academic Networking</strong><br>Connect with scholars, faculty members, researchers and students.</div></div>
-   <div class="benefit"><span class="check">✓</span><div><strong>Editorial & Research Opportunities</strong><br>Receive information about relevant calls, academic activities and publishing initiatives.</div></div>
-   <div class="benefit"><span class="check">✓</span><div><strong>Events & Workshops</strong><br>Participate in conferences, seminars, webinars and professional development activities.</div></div>
-   <div class="benefit"><span class="check">✓</span><div><strong>Digital Membership Certificate</strong><br>Receive membership documentation according to the selected category.</div></div>
-   <div class="benefit"><span class="check">✓</span><div><strong>Member Directory</strong><br>Optional listing of members and their academic/professional profiles.</div></div>
-   <div class="benefit"><span class="check">✓</span><div><strong>Special Academic Initiatives</strong><br>Opportunities to participate in society-led knowledge and research initiatives.</div></div>
-  </div>
- </div>
-</section>
+<div class="container">
+<div class="section-head"><div class="eyebrow">Membership Benefits</div><h2>Why Join DLWT?</h2><p>DLWT membership is designed to provide practical academic, professional, networking and publishing-related opportunities, subject to the applicable membership category and eligibility.</p></div>
+<div class="benefits">
+<div class="benefit"><span class="check">✓</span><div><strong>Academic Networking</strong><br>Connect with scholars, faculty members, researchers, students, librarians and professionals across disciplines and build meaningful academic connections.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>50% APC Discount</strong><br>Eligible DLWT members can receive a <strong>50% discount on applicable Article Processing Charges (APC)</strong> for participating DLWT/BMS publishing initiatives, subject to journal and publication terms.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Priority Webinar & Workshop Access</strong><br>Receive priority information and, where capacity is limited, priority registration consideration for DLWT webinars, workshops, seminars and academic sessions.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Book Publishing Benefits</strong><br>Members may receive special discounts on eligible book publishing, edited-book and academic publishing services offered through participating DLWT/BMS initiatives.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Editorial Board Opportunities</strong><br>Eligible members may receive priority consideration for invitations to join editorial boards, reviewer panels and academic committees, based on qualifications and subject expertise.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Research & Publication Updates</strong><br>Receive information about calls for papers, research opportunities, publishing initiatives, academic activities and other scholarly announcements.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Digital Membership Certificate</strong><br>Receive a digital membership certificate after successful registration, payment verification and membership approval.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Member Directory Profile</strong><br>Approved members may be featured in the DLWT online member directory with their name, membership category, professional details and photograph, subject to consent.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Academic Recognition & Opportunities</strong><br>Access information about eligible awards, recognition activities, fellowships, academic collaborations and society-led initiatives.</div></div>
+<div class="benefit"><span class="check">✓</span><div><strong>Member-Only Communication</strong><br>Receive relevant member announcements, opportunities and updates through the contact information provided during registration.</div></div>
+</div></div></section>
 
-<section id="membership" class="membership">
+<section id="members" class="member-section">
+<div class="container">
+<div class="section-head"><div class="eyebrow">DLWT Member Directory</div><h2>Our Members</h2><p>Approved members may be featured here with their photograph, name, membership category and professional profile. Listing is subject to member consent.</p></div>
+<div class="member-tools">
+  <input id="memberSearch" class="member-search" type="search" placeholder="Search member name, institution or membership ID" aria-label="Search members">
+  <select id="memberCategoryFilter" class="member-filter" aria-label="Filter members by category">
+    <option value="">All Categories</option>
+    <option>Student Member</option>
+    <option>Academic Member</option>
+    <option>Professional / Editor</option>
+  </select>
+</div>
+<div class="member-grid" id="memberDirectory" aria-live="polite">
+<div class="member-card member-placeholder">
+<div class="member-photo">DLWT</div>
+<h3>Loading Members…</h3>
+<div class="member-role">Approved Members</div>
+<div class="member-meta">Public member profiles will appear here after approval and member consent.</div>
+</div>
+</div>
+<div class="member-note">Membership certificate issuance and website directory listing are completed after application review, payment verification and approval. Members may request correction or removal of their public profile.</div>
+</div></section><section id="membership" class="membership">
  <div class="container">
   <div class="section-head"><div class="eyebrow">Membership Categories</div><h2>Choose Your Academic Community</h2><p>Membership fees are listed separately for members in India and international members.</p></div>
   <div class="pricecards">
@@ -177,6 +230,10 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
     <a class="btn btn-green" href="#join">Join as Professional</a>
    </div>
   </div>
+<div class="fast-pay">
+<div><h3>⚡ Fast Membership Payment</h3><p>Complete your application and pay the applicable membership fee without scrolling to the bottom of the website.</p><div class="pay-meta">Scan the UPI QR • UPI ID: <strong>durga70110@barodampay</strong> • Merchant: Durgalaxmi Welfare Trust</div></div>
+<button type="button" class="pay-btn" onclick="openPaymentModal('Fast Membership Payment')">Pay Now &amp; Scan QR</button>
+</div>
  </div>
 </section>
 
@@ -186,7 +243,7 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
   <div class="steps">
    <div class="step"><div class="step-num">1</div><h3>Select Category</h3><p>Choose the membership category that matches your academic or professional status.</p></div>
    <div class="step"><div class="step-num">2</div><h3>Submit Details</h3><p>Complete the online membership application with your academic information.</p></div>
-   <div class="step"><div class="step-num">3</div><h3>Complete Payment</h3><p>Pay the applicable membership fee using the available payment option. International members may currently pay by bank transfer; online payment options will be added when available.</p></div>
+   <div class="step"><div class="step-num">3</div><h3>Complete Payment</h3><p>Complete the applicable membership payment using the Fast Payment QR above. For international membership, contact DLWT for the applicable payment instructions.</p></div>
    <div class="step"><div class="step-num">4</div><h3>Receive Confirmation</h3><p>Your membership confirmation and certificate can be issued after verification.</p></div>
   </div>
  </div>
@@ -205,15 +262,19 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
     <p><strong>Contact:</strong><br>dlwtscholar@gmail.com<br>+91 8368043184</p><p style="margin-top:16px;"><strong>International Membership:</strong><br>
 International membership fees are payable in US Dollars. Until online international payment is available, please contact us at <strong>dlwtscholar@gmail.com</strong> for bank transfer instructions.</p>
    </div>
-   <form id="membershipForm" action="https://script.google.com/macros/s/AKfycbwF9z6FfXr75BGzoc1910FtqqWZK1bgvTwBoTbM70eqeF7oY0O6NREBqsk4Lwi79601/exec" method="POST" target="submissionFrame" onsubmit="showSubmitting()">
+   <form id="membershipForm" action="https://script.google.com/macros/s/AKfycbw517vgjhFpVEOZIzsyuU6wzbJsYEu8dUfQ-2TgQ0GlJpezRnXKBTHmiW3p-t5ZkpKo/exec"
+method="POST" target="submissionFrame" onsubmit="showSubmitting()">
     <div class="grid2">
      <div class="field"><label>Full Name *</label><input required name="fullName" placeholder="Your name"></div>
      <div class="field"><label>Email Address *</label><input required name="email" type="email" placeholder="name@example.com"></div>
      <div class="field"><label>Mobile Number *</label><input required name="mobile" placeholder="+91"></div>
-     <div class="field"><label>Membership Category *</label><select required name="membershipCategory"><option value="">Select category</option><option>Student Member</option><option>Academic Member</option><option>Professional / Editor</option></select></div>
+     <div class="field"><label>Membership Category *</label><select required name="membershipCategory"><option value="">Select category</option><option>Student Member</option><option>Academic Member</option><option>Professional / Editor</option></select></div><div class="field full payment-box"><h3>💳 Membership Payment</h3><p><strong>Pay Now:</strong> Scan the QR code to complete your membership payment. After payment, enter the transaction/reference number below.</p><div class="payment-actions"><button type="button" class="btn btn-green" onclick="openPaymentModal('Membership Payment')">Pay Now — Show QR Scanner</button><span style="font-size:13px;color:#5d707b;">UPI: <strong>durga70110@barodampay</strong></span></div></div>
      <div class="field"><label>Institution / Organization</label><input name="institution" placeholder="College / University / Organization"></div>
      <div class="field"><label>Designation</label><input name="designation" placeholder="Student / Faculty / Researcher / Editor"></div>
      <div class="field full"><label>Research Area / Subject</label><input name="researchArea" placeholder="Your area of interest"></div>
+     <div class="field"><label>Profile Photograph <span id="photoRequiredLabel" style="font-weight:600;color:#71848d;">(optional)</span></label><input id="photoUrlField" name="photoUrl" type="url" placeholder="Public photo URL (required if you opt into the member directory)"></div>
+     <div class="field"><label>CV / Profile (optional)</label><input name="cvUrl" type="url" placeholder="CV or profile link (optional)"></div>
+     <div class="field full"><label><input type="checkbox" name="directoryConsent" value="YES"> I consent to displaying my name, photograph, affiliation, membership category and membership ID in the public DLWT Member Directory.</label></div>
      <div class="field full"><label>Payment / Transaction Reference</label><input name="paymentReference" placeholder="If payment has already been made"></div>
      <div class="field full"><label>Message</label><textarea name="message" placeholder="Tell us briefly about your academic/professional interests"></textarea></div>
      <div class="field full"><label><input required type="checkbox" name="consent" value="I agree to submit these details for membership processing"> I agree to submit these details for membership processing.</label></div>
@@ -427,10 +488,21 @@ International membership fees are payable in US Dollars. Until online internatio
  </div>
 </section>
 
+<div class="modal" id="paymentModal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle" onclick="if(event.target===this)closePaymentModal()">
+<div class="modal-card">
+<button class="close-modal" type="button" aria-label="Close" onclick="closePaymentModal()">×</button>
+<h3 id="paymentModalTitle">Membership Payment</h3>
+<p>Scan this QR code with any supported UPI app.</p>
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcIAAAHCAQAAAABUY/ToAAADf0lEQVR4nO2cS6qkShRF13kKt2lCDSCHojMrakhvBjqUGsAFbV5QdjUiQiM/r1Ovksws9m4EieZChcOJ89MQv6fpn98EwaRJkyZNmjRp8vXIyGrJywmYTlvEADBFBCzlX8OT79bka5FIkuglSXMjjQB0K9IMGrsV+rkR/dyo+vP4Xs9p8vHkUvxLLwmWlohTI1g+BN1XaITkpV7gbk2+MhnDEpG9j1biu1b047CcR1zT5F9GTrv3maJFI1sAEMPjrmnyrcniYDoBC9D/+w16bQHdZwgaBd1MANQFyfd6TpMPJ6eISNkYQAzLh+h/fiiGpYX+ZwuwpbTs+Xdr8qXI5Icq/zKdVwQrKTmbzl8hli106YXe7TlNPpqMgRxO089bMJ0A2CK+z41ioNHhqmL4I9c0+beQuT5EScSkGXItaAZpbvJZaEodyfUhk7WyRdCUJdkLpcZIXoAmlyFtQyYvlEvPcyN6ZfPJv7qy5LMqvsk2ZLJW8UPZ8dTHOol9B0v727hvaLYhk0V5a6rCHijh0bHJAXSqmma2IZO7SkxdfE5tSJKklaP14XjI5B2VPGslbV5Hez4H0ZDO7l1925DJC+VexzRAQLtqOq8E3YxYTiFoVli+KaB5+t2afEWynh8au5UUNedIuuxg+15GP9sPmbxWye3Zy4tAjozyiSMUIu1vtiGTtWobKll+CqfHruRlde3aNmTyWjo0AqUMBKnnOu7V6ZHdVdmGTNaq64nHFHU616SErVSsXR8yeVd1TA2USvQRAFHioWJrtiGTF8rzQ9Pps6XX1uYRRqB4n8+2nhta2lKCfK/nNPk48k48BHnfuk36k29yPGSyVvJDeVi6+2w1nQUs7aopIC0AURxU6Hl3a/IVyarnmkOhuUwN7W2OrM79MpN3VfXLpNytvzc/lDY05/Ymb5XyMg4XVFL4dGyfXkz/7h0PmbyRLgVHYbqE08c4Ee51mLxVsRwgO6N9qLoru9r+zQbP5Ju8o6rGWAXWOpJ56kDpeLnDNmTyiizf/YiBLdL79v28BXtQlD5ClI89+25NvjJ59MsizisxdF/BdNrieH3oj1/T5HuT1exHlcIfr3SkqlApErk+ZPK/ye6y17G05fXE5SM5HmmGiJP3MpPXus7LjkpR9j71W9OuMZq81fV3P5QXAUfs04l9iOj/X9OkSZMmTZo0afKVyF852ZfgMC3wpgAAAABJRU5ErkJggg==" alt="DLWT membership payment QR code">
+<div class="upi-id">UPI ID: durga70110@barodampay</div>
+<p style="font-size:13px;color:#647681;">Merchant: Durgalaxmi Welfare Trust</p>
+<p style="font-size:13px;color:#647681;">After payment, return to the application form and enter your transaction/reference number.</p>
+<button type="button" class="btn btn-primary" onclick="closePaymentModal()">Done / Return to Form</button>
+</div></div>
 <footer class="footer">
  <div class="footer-grid">
   <div><h3>DLWT Society of Scholars</h3><p>A professional society concept for education, research, innovation and academic networking.</p></div>
-  <div><h3>Quick Links</h3><p><a href="#about">About</a></p><p><a href="#membership">Membership</a></p><p><a href="#awards">Awards</a></p><p><a href="#fellowships">Fellowships</a></p><p><a href="#publications">Publications</a></p><p><a href="#call-for-papers">Call for Papers</a></p><p><a href="#opportunities">Student Opportunities</a></p><p><a href="#verify">Certificate / ID Verification</a></p><p><a href="#events">Events</a></p><p><a href="#contact">Contact</a></p></div>
+  <div><h3>Quick Links</h3><p><a href="#about">About</a></p><p><a href="#membership">Membership</a></p><p><a href="#members">Members</a></p><p><a href="#awards">Awards</a></p><p><a href="#fellowships">Fellowships</a></p><p><a href="#publications">Publications</a></p><p><a href="#call-for-papers">Call for Papers</a></p><p><a href="#opportunities">Student Opportunities</a></p><p><a href="#verify">Certificate / ID Verification</a></p><p><a href="#events">Events</a></p><p><a href="#contact">Contact</a></p></div>
   <div><h3>Contact</h3><p>DLWT Society of Scholars</p><p>dlwtscholar@gmail.com</p><p>+91 8368043184</p><p>Registration No.: 2023/19/IV/1110</p></div>
  </div>
  <div class="container copyright">© 2026 DLWT Society of Scholars. All rights reserved. | Academic membership, recognition, publishing and scholarly engagement platform.</div>
@@ -464,6 +536,282 @@ function verifyMember(){
  if(!r){showVerify('memberResult',false,'Membership ID not found','No active membership record matches this ID. Please check the ID or contact DLWT at <a href="mailto:dlwtscholar@gmail.com">dlwtscholar@gmail.com</a>.');return;}
  showVerify('memberResult',true,'Membership Verified','<strong>Name:</strong> '+r.name+'<br><strong>Membership ID:</strong> '+r.memberId+'<br><strong>Category:</strong> '+r.category+'<br><strong>Status:</strong> '+r.status+'<br><strong>Valid Until:</strong> '+r.validUntil);
 }
+</script>
+
+<script>
+// DLWT public member directory. The endpoint should return JSON for ?action=members.
+const DLWT_MEMBERS_API = 'https://script.google.com/macros/s/AKfycbw517vgjhFpVEOZIzsyuU6wzbJsYEu8dUfQ-2TgQ0GlJpezRnXKBTHmiW3p-t5ZkpKo/exec';
+let DLWT_MEMBERS = [];
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderMembers(){
+ const q=(document.getElementById('memberSearch')?.value||'').trim().toLowerCase();
+ const cat=(document.getElementById('memberCategoryFilter')?.value||'').toLowerCase();
+ const list=DLWT_MEMBERS.filter(m=>{const hay=[m.name,m.institution,m.memberId,m.category,m.designation,m.researchArea].join(' ').toLowerCase(); return (!q||hay.includes(q))&&(!cat||String(m.category||'').toLowerCase()===cat);});
+ const box=document.getElementById('memberDirectory');
+ if(!list.length){box.innerHTML='<div class="member-card member-empty"><h3>No public members found</h3><div class="member-meta">Approved members who have consented to public listing will appear here.</div></div>';return;}
+ box.innerHTML=list.map(m=>`<article class="member-card">
+  <div class="member-photo">${m.photoUrl?`<img src="${esc(m.photoUrl)}" alt="${esc(m.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='DLWT';">`:'DLWT'}</div>
+  <h3>${esc(m.name)}</h3><div class="member-role">${esc(m.category||'DLWT Member')}</div>
+  <div class="member-meta">${esc(m.designation||'')}${m.designation&&m.institution?' • ':''}${esc(m.institution||'')}</div>
+  ${m.memberId?`<div class="member-id">Membership ID: ${esc(m.memberId)}</div>`:''}
+  ${m.validUntil?`<div class="member-valid">Valid Until: ${esc(m.validUntil)}</div>`:''}
+ </article>`).join('');
+}
+async function loadMembers(){
+ const box=document.getElementById('memberDirectory'); if(!box)return;
+ try{
+  const res=await fetch(DLWT_MEMBERS_API+'?action=members&public=1',{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  DLWT_MEMBERS=Array.isArray(data)?data:(Array.isArray(data.members)?data.members:[]);
+  renderMembers();
+ }catch(err){
+  box.innerHTML='<div class="member-card member-empty"><h3>Member Directory</h3><div class="member-meta">The public directory is being updated. Approved member profiles will appear here after the membership database is connected.</div></div>';
+  console.warn('DLWT member directory:',err);
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('memberSearch')?.addEventListener('input',renderMembers);
+  document.getElementById('memberCategoryFilter')?.addEventListener('change',renderMembers);
+  loadMembers();
+
+  const form = document.getElementById('membershipForm');
+  const directoryConsent = form?.querySelector('[name="directoryConsent"]');
+  const photoField = document.getElementById('photoUrlField');
+  const photoLabel = document.getElementById('photoRequiredLabel');
+
+  function syncPhotoRequirement(){
+    const enabled = !!directoryConsent?.checked;
+    if(photoField) photoField.required = enabled;
+    if(photoLabel) photoLabel.textContent = enabled ? '(required for public directory)' : '(optional)';
+  }
+
+  directoryConsent?.addEventListener('change', syncPhotoRequirement);
+  form?.addEventListener('submit', function(event){
+    syncPhotoRequirement();
+    if(directoryConsent?.checked && !photoField?.value.trim()){
+      event.preventDefault();
+      photoField?.focus();
+      alert('Please provide a public profile photo URL if you want your profile displayed in the DLWT Member Directory.');
+    }
+  });
+});
+</script>
+<!-- DLWT PAYMENT QR MODAL -->
+<style>
+#dlwtPaymentModal{
+  display:none;
+  position:fixed;
+  z-index:99999;
+  inset:0;
+  background:rgba(0,0,0,.65);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+#dlwtPaymentModal .dlwt-payment-box{
+  width:min(430px,100%);
+  background:#fff;
+  border-radius:18px;
+  padding:24px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.30);
+  position:relative;
+  font-family:Arial,sans-serif;
+}
+
+#dlwtPaymentModal .dlwt-close{
+  position:absolute;
+  right:14px;
+  top:10px;
+  border:0;
+  background:transparent;
+  font-size:28px;
+  cursor:pointer;
+  color:#555;
+}
+
+#dlwtPaymentModal h2{
+  margin:5px 0 8px;
+  color:#123f63;
+}
+
+#dlwtPaymentModal .dlwt-payment-info{
+  color:#555;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:15px;
+}
+
+#dlwtPaymentModal .dlwt-qr{
+  width:280px;
+  height:280px;
+  max-width:90%;
+  object-fit:contain;
+  border:8px solid #fff;
+  box-shadow:0 3px 15px rgba(0,0,0,.15);
+  border-radius:10px;
+}
+
+#dlwtPaymentModal .dlwt-upi{
+  margin:15px 0;
+  padding:10px;
+  background:#f1f7fa;
+  border-radius:8px;
+  font-weight:700;
+  color:#123f63;
+  word-break:break-word;
+}
+
+#dlwtPaymentModal .dlwt-copy{
+  border:0;
+  background:#123f63;
+  color:#fff;
+  padding:10px 18px;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+#dlwtPaymentModal .dlwt-note{
+  margin-top:15px;
+  font-size:13px;
+  color:#666;
+}
+
+body.dlwt-modal-open{
+  overflow:hidden;
+}
+</style>
+
+<div id="dlwtPaymentModal">
+  <div class="dlwt-payment-box">
+
+    <button type="button"
+            class="dlwt-close"
+            onclick="closePaymentModal()"
+            aria-label="Close">
+      &times;
+    </button>
+
+    <h2>💳 Membership Payment</h2>
+
+    <div class="dlwt-payment-info">
+      Scan this QR code using any supported UPI payment app
+      to complete your DLWT membership payment.
+    </div>
+
+    <img id="dlwtPaymentQR"
+         class="dlwt-qr"
+         alt="DLWT UPI Payment QR Code">
+
+    <div class="dlwt-upi">
+      UPI ID: <span id="dlwtUpiId">durga70110@barodampay</span>
+    </div>
+
+    <button type="button"
+            class="dlwt-copy"
+            onclick="copyDLWTUPI()">
+      Copy UPI ID
+    </button>
+
+    <div class="dlwt-note">
+      After payment, enter your transaction/reference number
+      in the membership form.
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openPaymentModal(title){
+
+  const modal = document.getElementById('dlwtPaymentModal');
+  const qr = document.getElementById('dlwtPaymentQR');
+
+  if(!modal || !qr){
+    alert('Payment scanner is not available.');
+    return;
+  }
+
+  const upiId = 'durga70110@barodampay';
+  const payee = 'Durgalaxmi Welfare Trust';
+
+  /*
+   * UPI payment information used to generate the QR.
+   * No fixed amount is included so the applicable
+   * membership fee can be paid manually.
+   */
+  const upiUrl =
+    'upi://pay' +
+    '?pa=' + encodeURIComponent(upiId) +
+    '&pn=' + encodeURIComponent(payee) +
+    '&cu=INR';
+
+  /*
+   * QR image generated from the UPI payment URL.
+   */
+  qr.src =
+    'https://api.qrserver.com/v1/create-qr-code/?size=500x500&data=' +
+    encodeURIComponent(upiUrl);
+
+  modal.style.display = 'flex';
+  document.body.classList.add('dlwt-modal-open');
+
+  console.log('DLWT Payment Modal opened:', title);
+}
+
+function closePaymentModal(){
+
+  const modal = document.getElementById('dlwtPaymentModal');
+
+  if(modal){
+    modal.style.display = 'none';
+  }
+
+  document.body.classList.remove('dlwt-modal-open');
+}
+
+function copyDLWTUPI(){
+
+  const upi = 'durga70110@barodampay';
+
+  if(navigator.clipboard){
+
+    navigator.clipboard.writeText(upi)
+      .then(function(){
+        alert('UPI ID copied: ' + upi);
+      })
+      .catch(function(){
+        alert('UPI ID: ' + upi);
+      });
+
+  }else{
+
+    alert('UPI ID: ' + upi);
+  }
+}
+
+/* Close when clicking outside the payment box */
+document.addEventListener('click', function(e){
+
+  const modal = document.getElementById('dlwtPaymentModal');
+
+  if(e.target === modal){
+    closePaymentModal();
+  }
+
+});
+
+/* Close with Escape key */
+document.addEventListener('keydown', function(e){
+
+  if(e.key === 'Escape'){
+    closePaymentModal();
+  }
+
+});
 </script>
 </body>
 </html>
