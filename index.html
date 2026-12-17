@@ -123,6 +123,7 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
 .upi-id{font-weight:800;color:var(--navy);word-break:break-word}
 @media(max-width:850px){.member-grid{grid-template-columns:1fr}.fast-pay{grid-template-columns:1fr}.fast-pay .pay-btn{width:100%}}
 </style>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -263,7 +264,7 @@ summary{font-weight:700;color:var(--navy);cursor:pointer}
 International membership fees are payable in US Dollars. Until online international payment is available, please contact us at <strong>dlwtscholar@gmail.com</strong> for bank transfer instructions.</p>
    </div>
    <form id="membershipForm" action="https://script.google.com/macros/s/AKfycbw517vgjhFpVEOZIzsyuU6wzbJsYEu8dUfQ-2TgQ0GlJpezRnXKBTHmiW3p-t5ZkpKo/exec"
-method="POST" target="submissionFrame" onsubmit="showSubmitting()">
+method="POST" target="submissionFrame" onsubmit="return showSubmitting()">
     <div class="grid2">
      <div class="field"><label>Full Name *</label><input required name="fullName" placeholder="Your name"></div>
      <div class="field"><label>Email Address *</label><input required name="email" type="email" placeholder="name@example.com"></div>
@@ -279,6 +280,11 @@ method="POST" target="submissionFrame" onsubmit="showSubmitting()">
      <div class="field full"><label>Message</label><textarea name="message" placeholder="Tell us briefly about your academic/professional interests"></textarea></div>
      <div class="field full"><label><input required type="checkbox" name="consent" value="I agree to submit these details for membership processing"> I agree to submit these details for membership processing.</label></div>
     </div>
+    <div class="field full" style="margin-top:18px;">
+      <label>Security Verification *</label>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAG0rJD-YytM3pyf-" data-theme="light"></div>
+      <p class="small-note">Please complete this security check before submitting your membership application.</p>
+    </div>
     <button id="submitBtn" class="btn btn-primary" type="submit">Submit Membership Application</button>
     <div id="submitStatus" style="display:none;margin-top:16px;padding:14px 16px;border-radius:10px;background:#eaf7f5;color:#073b63;font-weight:700;">Your application is being submitted. Please wait…</div>
     <p style="margin-top:12px;font-size:13px;opacity:.8;">After payment, please email your transaction screenshot to <strong>dlwtscholar@gmail.com</strong> for verification.</p>
@@ -290,10 +296,16 @@ method="POST" target="submissionFrame" onsubmit="showSubmitting()">
    </div>
    <script>
    function showSubmitting(){
+     const tokenField = document.querySelector('[name="cf-turnstile-response"]');
+     if(!tokenField || !tokenField.value){
+       alert('Please complete the security verification before submitting.');
+       return false;
+     }
      document.getElementById('submitBtn').disabled = true;
      document.getElementById('submitBtn').textContent = 'Submitting…';
      document.getElementById('submitStatus').style.display = 'block';
      document.getElementById('submissionResult').style.display = 'block';
+     return true;
    }
    </script>
   </div>
